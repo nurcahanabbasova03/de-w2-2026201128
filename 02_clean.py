@@ -52,6 +52,19 @@ print("Parse olunmayan tarix:", orders["order_date"].isna().sum())
 b = len(orders)
 orders = orders[orders["order_date"] <= "2026-12-31"]
 step("tarix_gelecek", b, len(orders), "Vaxtında olma: 2026-dan sonrakı (2027) tarixli sətirlər silindi")
+# --- Addım 7: status ardıcıllığı ---
+changed = int((orders["status"] != orders["status"].str.strip().str.lower()).sum())
+orders["status"] = orders["status"].str.strip().str.lower()
+log.append({
+    "addım": "status_normallasma",
+    "əvvəl_sətir": len(orders),
+    "sonra_sətir": len(orders),
+    "təsir_edən_sətir": changed,
+    "səbəb": "Ardıcıllıq: Completed -> completed (hərf registri vahid edildi)",
+})
+print(f"status_normallasma: dəyişən sətir {changed}")
+print(orders["status"].value_counts())
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False, encoding="utf-8-sig")
 orders.to_pickle("orders_clean.pkl")
 customers.to_pickle("customers_clean.pkl")
