@@ -89,6 +89,27 @@ log.append({
 print(f"sheher_normallasma: dəyişən sətir {changed}")
 print(customers["city"].value_counts())
 
+# --- Addım 9: telefon formatı ---
+import re
+def norm_phone(p):
+    d = re.sub(r"\D", "", p)
+    if d.startswith("994"):
+        return "+" + d
+    return "+994" + d.lstrip("0")
+old_phone = customers["phone"].copy()
+customers["phone"] = customers["phone"].map(norm_phone)
+changed = int((old_phone != customers["phone"]).sum())
+log.append({
+    "addım": "telefon_normallasma",
+    "əvvəl_sətir": len(customers),
+    "sonra_sətir": len(customers),
+    "təsir_edən_sətir": changed,
+    "səbəb": "Ardıcıllıq: 3 telefon formatı vahid +994XXXXXXXXX formatına salındı",
+})
+print(f"telefon_normallasma: dəyişən sətir {changed}")
+print(customers["phone"].head(5).tolist())
+print("Uzunluqlar:", customers["phone"].str.len().value_counts().to_dict())
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False, encoding="utf-8-sig")
 orders.to_pickle("orders_clean.pkl")
 customers.to_pickle("customers_clean.pkl")
