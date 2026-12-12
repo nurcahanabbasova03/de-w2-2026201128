@@ -46,7 +46,12 @@ print(f"Loq-IQR yuxarı hədd: {upper:.2f}")
 b = len(orders)
 orders = orders[orders["amount"] <= upper]
 step("amount_outlier", b, len(orders), f"Dəqiqlik: məbləğ > {upper:.2f} (log-şkalada Q3+3*IQR) olan sətirlər silindi")
-
+# --- Addım 6: tarix ---
+orders["order_date"] = pd.to_datetime(orders["order_date"], format="%d.%m.%Y", errors="coerce")
+print("Parse olunmayan tarix:", orders["order_date"].isna().sum())
+b = len(orders)
+orders = orders[orders["order_date"] <= "2026-12-31"]
+step("tarix_gelecek", b, len(orders), "Vaxtında olma: 2026-dan sonrakı (2027) tarixli sətirlər silindi")
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False, encoding="utf-8-sig")
 orders.to_pickle("orders_clean.pkl")
 customers.to_pickle("customers_clean.pkl")
