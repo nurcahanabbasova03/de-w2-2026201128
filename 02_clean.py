@@ -65,6 +65,30 @@ log.append({
 print(f"status_normallasma: dəyişən sətir {changed}")
 print(orders["status"].value_counts())
 
+# --- Addım 8: şəhər ardıcıllığı ---
+import unicodedata
+city_map = {
+    "baki": "Bakı", "bakı": "Bakı", "baku": "Bakı",
+    "gəncə": "Gəncə", "gence": "Gəncə", "ganja": "Gəncə",
+    "sumqayıt": "Sumqayıt", "sumgait": "Sumqayıt",
+    "lənkəran": "Lənkəran", "lankaran": "Lənkəran",
+}
+def norm_city(s):
+    s = unicodedata.normalize("NFC", s).strip().lower()
+    return city_map.get(s, s)
+old_city = customers["city"].copy()
+customers["city"] = customers["city"].map(norm_city)
+changed = int((old_city != customers["city"]).sum())
+log.append({
+    "addım": "sheher_normallasma",
+    "əvvəl_sətir": len(customers),
+    "sonra_sətir": len(customers),
+    "təsir_edən_sətir": changed,
+    "səbəb": "Ardıcıllıq: 11 yazılış 4 şəhərə vahid edildi (Bakı, Gəncə, Sumqayıt, Lənkəran)",
+})
+print(f"sheher_normallasma: dəyişən sətir {changed}")
+print(customers["city"].value_counts())
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False, encoding="utf-8-sig")
 orders.to_pickle("orders_clean.pkl")
 customers.to_pickle("customers_clean.pkl")

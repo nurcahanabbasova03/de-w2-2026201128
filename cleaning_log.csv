@@ -6,3 +6,4 @@ amount_menfi,59824,59508,316,"Düzgünlük: mənfi məbləğ xəta kimi qiymətl
 amount_outlier,59508,59363,145,Dəqiqlik: məbləğ > 1417.13 (log-şkalada Q3+3*IQR) olan sətirlər silindi
 tarix_gelecek,59363,59237,126,Vaxtında olma: 2026-dan sonrakı (2027) tarixli sətirlər silindi
 status_normallasma,59237,59237,14798,Ardıcıllıq: Completed -> completed (hərf registri vahid edildi)
+sheher_normallasma,2001,2001,1205,"Ardıcıllıq: 11 yazılış 4 şəhərə vahid edildi (Bakı, Gəncə, Sumqayıt, Lənkəran)"
