@@ -1,10 +1,10 @@
 ﻿addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
-orders_dublikat,60367,60001,366,Unikallıq: tam eyni sətirlər silindi
-customers_dublikat,2015,2001,14,Unikallıq: tam eyni müştəri sətirləri silindi
-amount_bos,60001,59824,177,Tamlıq: N/A məbləğli sətirlər silindi (doldurmaq uydurma rəqəm yaradardı)
-amount_menfi,59824,59508,316,"Düzgünlük: mənfi məbləğ xəta kimi qiymətləndirildi, silindi"
-amount_outlier,59508,59363,145,Dəqiqlik: məbləğ > 1417.13 (log-şkalada Q3+3*IQR) olan sətirlər silindi
-tarix_gelecek,59363,59237,126,Vaxtında olma: 2026-dan sonrakı (2027) tarixli sətirlər silindi
-status_normallasma,59237,59237,14798,Ardıcıllıq: Completed -> completed (hərf registri vahid edildi)
-sheher_normallasma,2001,2001,1205,"Ardıcıllıq: 11 yazılış 4 şəhərə vahid edildi (Bakı, Gəncə, Sumqayıt, Lənkəran)"
-telefon_normallasma,2001,2001,2001,Ardıcıllıq: 3 telefon formatı vahid +994XXXXXXXXX formatına salındı
+orders_dublikat,61505,61128,377,Unikallıq: tam eyni sətirlər silindi
+customers_dublikat,2144,2128,16,Unikallıq: tam eyni müştəri sətirləri silindi
+amount_bos,61128,60962,166,Tamlıq: N/A məbləğli sətirlər silindi (doldurmaq uydurma rəqəm yaradardı)
+amount_menfi,60962,60666,296,"Düzgünlük: mənfi məbləğ xəta kimi qiymətləndirildi, silindi"
+amount_outlier,60666,60559,107,Dəqiqlik: məbləğ > 1475.67 (log-şkalada Q3+3*IQR) olan sətirlər silindi
+tarix_gelecek,60559,60429,130,Vaxtında olma: 2026-dan sonrakı (2027) tarixli sətirlər silindi
+status_normallasma,60429,60429,15137,Ardıcıllıq: Completed -> completed (hərf registri vahid edildi)
+sheher_normallasma,2128,2128,1240,"Ardıcıllıq: 11 yazılış 4 şəhərə vahid edildi (Bakı, Gəncə, Sumqayıt, Lənkəran)"
+telefon_normallasma,2128,2128,2128,Ardıcıllıq: 3 telefon formatı vahid +994XXXXXXXXX formatına salındı
