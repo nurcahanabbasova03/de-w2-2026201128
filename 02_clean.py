@@ -2,7 +2,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-SID = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+SID = int(sys.argv[1]) if len(sys.argv) > 1 else 2026201128
 orders = pd.read_csv(f"orders_{SID}.csv")
 customers = pd.read_json(f"customers_{SID}.jsonl", lines=True)
 
